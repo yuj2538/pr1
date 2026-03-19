@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Pretendard', sans-serif; }
+    body { background-color: #fcfcfc; padding: 20px; }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      border: 3px solid #333;
+      border-radius: 50px;
+      padding: 10px 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      box-shadow: 0 8px 0px #333;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .logo { font-size: 24px; font-weight: 800; color: #333; cursor: pointer; }
+
+   
+    .nav-menu {
+      display: flex;
+      gap: 15px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      font-size: 16px; 
+      font-weight: 700;
+      color: #666;
+      cursor: pointer;
+      padding: 10px 15px;
+      transition: color 0.2s ease;
+    }
+
+    .menu-btn:hover { color: #ff5a36; }
+
+    .menu-btn.highlight {
+      color: #ff5a36;
+    }
+
+    .lang-toggle { 
+      display: flex; align-items: center; gap: 5px;
+      border: 2px solid #333; border-radius: 20px; 
+      padding: 3px; background: white; box-shadow: 0 4px 0px #333;
+    }
+
+    .lang-input { display: none; } 
+
+    .lang-btn {
+      font-size: 12px; font-weight: 800; padding: 5px 12px;
+      border-radius: 15px; cursor: pointer;
+      border: 2px solid transparent; color: #333;
+    }
+
+    #ko:checked + .lang-btn,
+    #en:checked + .lang-btn {
+      background-color: #ff5a36;
+      color: white;
+      border: 2px solid #333;
+    }
+
+    .lang-label { font-size: 12px; color: #aaa; margin: 0 5px; font-weight: bold; }
+
+    @media (max-width: 600px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .navbar {
+        padding: 10px 20px;
+        margin: 0 10px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Aido</div>
+
+    <div class="nav-menu">
+        <button class="menu-btn">고양이 친구들</button>
+        <button class="menu-btn highlight">출시 알람 받기</button>
+    </div>
+
+    <div class="lang-toggle">
+        <span class="lang-label">언어</span>
+
+        <input type="radio" name="lang" id="ko" class="lang-input" checked>
+        <label for="ko" class="lang-btn">KO</label>
+
+        <input type="radio" name="lang" id="en" class="lang-input">
+        <label for="en" class="lang-btn">EN</label>
+    </div>
+  </nav>
+
+</body>
+</html>
